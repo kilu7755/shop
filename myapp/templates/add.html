@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title></title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <div>
+      <form action="{% url 'add' %}" method="post">
+        {% csrf_token %}
+
+        <label>Image:</label>
+        <input type="file" name="image" /><br /><br />
+
+        <label>Name:</label>
+        <input type="text" name="name" /><br /><br />
+
+        <label>Description:</label>
+        <input type="text" name="description" /><br /><br />
+
+        <label>Price:</label>
+        <input type="number" name="price" /><br /><br />
+
+        <label>Category:</label>
+        <select name="category">
+          {% for i in category %}
+          <option value="{{ i.id }}">{{ i.cat }}</option>
+          {% endfor %}</select
+        ><br /><br />
+
+        <button type="submit">Add Product</button>
+      </form>
+    </div>
+  </body>
+</html>

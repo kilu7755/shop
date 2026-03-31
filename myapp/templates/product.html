@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Practical Examination - Product CRUD</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .header {
+            background-color: #1e293b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .filter-box input, .filter-box select {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .filter-box button {
+            padding: 8px 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 6px 12px;
+            margin-top: 8px;
+            background: #0f172a;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Django Practical Examination</h2>
+    <p>Total Marks: 50</p>
+    <p><strong>Objective:</strong> Create a Product CRUD Application with Filter Functionality using Django.</p>
+</div>
+
+<div class="container">
+
+    <!-- Filter Section -->
+    <div class="filter-box">
+        <form>
+            <input type="text" placeholder="Search by product name">
+
+            <select name="name">
+                <option value="">All</option>
+                {% for i in c %}
+                <option value="{{ i.id }}">{{i.name}}</option>
+                {% endfor %}
+                <!-- <option>Fashion</option>
+                <option>Books</option> -->
+            </select>
+
+            <input type="number" placeholder="Min Price">
+            <input type="number" placeholder="Max Price">
+
+            <button type="submit">Apply Filters</button>
+        </form>
+    </div>
+
+    <!-- Add Product Button -->
+    <a href="#" class="btn">Add New Product</a>
+
+    <!-- Product List 
+    <div class="product-grid">
+        {% for i in page %}
+        <div class="card">
+            <img src={{i.image.url}}>
+            <div class="card-content">
+                <h3>{{i.name}}</h3>
+                <p>Short product description goes here.</p>
+                <p class="price">{{i.price}}</p>
+                <p>{{i.category}}</p>
+
+                <a href="{% url 'details' i.id %}" class="btn">View</a>
+                <a href="{% url 'update_product' i.id %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'delete_product' i.id %}" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+
+         <! <div class="card"> 
+            <img src="https://via.placeholder.com/400x300">
+            <div class="card-content">
+                <h3>Product Name 2</h3>
+                <p>Short product description goes here.</p>
+                <p class="price">₹1499</p>
+                <p>Category: Fashion</p>
+
+                <a href="#" class="btn">View</a>
+                <a href="#" class="btn btn-warning">Edit</a>
+                <a href="#" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/400x300">
+            <div class="card-content">
+                <h3>Product Name 3</h3>
+                <p>Short product description goes here.</p>
+                <p class="price">₹799</p>
+                <p>Category: Books</p>
+
+                <a href="#" class="btn">View</a>
+                <a href="#" class="btn btn-warning">Edit</a>
+                <a href="#" class="btn btn-danger">Delete</a>
+            </div>
+        </div> -->
+
+    </div>
+</div>
+
+<!-- paginator 
+
+<div class="pagination" style="text-align:center; margin-top:20px;">
+     {% if page_obj.has_previous %} 
+     <a href="?page={{ page_obj.previous_page_number }}" class="btn">Previous</a>
+      {% endif %} 
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span> 
+      {% if page_obj.has_next %} 
+      <a href="?page={{ page_obj.next_page_number }}" class="btn">Next</a> 
+      {% endif %} 
+    </div>-->
+
+
+
+    <!-- Product List -->
+<div class="product-grid">
+    {% for i in page_obj %}
+    <div class="card">
+        <img src="{{ i.image.url }}">
+        <div class="card-content">
+            <h3>{{ i.name }}</h3>
+            <p>{{ i.description }}</p>
+            <p class="price">₹{{ i.price }}</p>
+            <p>{{ i.category }}</p>
+
+            <a href="{% url 'details' i.id %}" class="btn">View</a>
+            <a href="{% url 'update_product' i.id %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'delete_product' i.id %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No products found.</p>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+<div class="pagination" style="text-align:center; margin-top:20px;">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&name={{ request.GET.name }}" class="btn">Previous</a>
+    {% endif %}
+
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&name={{ request.GET.name }}" class="btn">Next</a>
+    {% endif %}
+</div>
+
+<!-- footer -->
+<div class="footer">
+    Django Practical Exam Template
+</div>
+
+</body>
+</html>
